@@ -11,9 +11,17 @@
         </div>
     </div>
 
-    <form class="search-bar d-flex me-3">
-        <input class="form-control d-none d-md-block" type="search" placeholder="search for products" />
-    </form>
+    <div id="desktop-search-panel">
+        <form class="search-bar d-flex me-3">
+            <input id="desktop-search-input" class="form-control d-none d-md-block desktop-search-toggle" type="search"
+                placeholder="search for products" /><button id="desktop-search-btn" class="btn "><i
+                    class="bi bi-search fs-7"></i></button>
+
+        </form>
+        <div id="desktop-search-results" class="mt-2 list-group"></div>
+    </div>
+
+
     <div class="navbar navbar-expand-ig">
         <ul class="navbar me-auto mb-2 mb-ig-0">
             <li class="nav-item">

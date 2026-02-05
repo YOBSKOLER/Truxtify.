@@ -22,13 +22,13 @@
         <nav>
             <ul class="list-unstyled">
                 <li class="mb-2">
-                    <a class="text-decoration-none" href="index.html">HOME</a>
+                    <a class="text-decoration-none" href="{{ route('index') }}">HOME</a>
                 </li>
                 <li class="mb-2">
-                    <a class="text-decoration-none" href="boutique.html">SHOP</a>
+                    <a class="text-decoration-none" href="{{ route('boutique') }}">SHOP</a>
                 </li>
                 <li class="mb-2">
-                    <a class="text-decoration-none" href=".html">CONTACT</a>
+                    <a class="text-decoration-none" href="{{ route('contact') }}">CONTACT</a>
                 </li>
             </ul>
         </nav>

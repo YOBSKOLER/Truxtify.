@@ -1,5 +1,5 @@
 @section('title', 'Boutique || Truxtify')
-@vite(['resources/css/boutique.css '])
+@vite(['resources/css/boutique.css ', 'resources/css/head.css'])
 <x-app-layout>
     <!-- FILTRES HORIZONTAUX -->
     <div class="container my-4">

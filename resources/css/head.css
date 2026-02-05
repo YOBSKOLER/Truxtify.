@@ -84,6 +84,16 @@ a {
 .nav-link.active {
     color: #10f9f1;
 }
+#desktop-search-results {
+    position: absolute;
+    top: 100%;
+    left: 300px;
+    right: 700px;
+    z-index: 1050;
+    max-height: 400px;
+    overflow-y: auto;
+    background: transparent;
+}
 
 /* Corrections et responsive pour header */
 header {
@@ -129,7 +139,8 @@ a {
     .navbar ul,
     .swiper-button-prev,
     .swiper-button-next,
-    .search-bar {
+    .search-bar,
+    #desktop-search-results {
         display: none !important;
     }
 }
