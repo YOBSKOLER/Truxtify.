@@ -1,6 +1,3 @@
-
-
-
 <header class="sticky-top">
     <div class="d-flex align-items-center header-left">
         <!-- Hamburger left (mobile) -->
@@ -50,22 +47,28 @@
         </a>
 
         @auth
+
             <div class="dropdown ms-2">
-                <button class="btn btn-dark dropdown-toggle" data-bs-toggle="dropdown">
-                    {{ Auth::user()->name }}
+                <button id="userDropdown" type="button" class="btn btn-dark dropdown-toggle" data-bs-toggle="dropdown"
+                    aria-expanded="false">
+                    Bonjour {{ auth()->user()->name }}
                 </button>
 
-                <ul class="dropdown-menu">
-                    <li><a class="dropdown-item" href="#">Mon profil</a></li>
-                    <li><a class="dropdown-item" href="{{ route('logout') }}"
-                            onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                            Déconnexion
-                        </a></li>
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                    <li><a class="dropdown-item" href="{{ route('dash-client') }}">Mon profil</a></li>
+                    <li>
+                        <hr class="dropdown-divider">
+                    </li>
+                    <li>
+                        <form method="POST" action="{{ route('logout') }}" style="margin: 0;">
+                            @csrf
+                            <button type="submit" class="dropdown-item w-100"
+                                style="text-align: left; border: none; background: none; padding: 0.5rem 1rem; cursor: pointer;">
+                                Logout
+                            </button>
+                        </form>
+                    </li>
                 </ul>
-
-                <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:none">
-                    @csrf
-                </form>
             </div>
         @else
             <button class="btn btn-outline-light ms-2" onclick="openPopup()">

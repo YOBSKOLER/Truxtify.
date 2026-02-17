@@ -16,31 +16,57 @@
          </div>
 
          <!-- Formulaire Connexion -->
-         <form id="loginForm">
+         <form id="loginForm" action="{{ route('popup-login') }}" method="POST" class="mb-3">
              <h4 class="mb-3 text-center">Connexion</h4>
              @csrf
-             <input type="email" id="login-email" name="email" class="form-control mb-3" placeholder="Adresse email" required />
-             <input type="password" id="login-password" name="password" class="form-control mb-3" placeholder="Mot de passe" required />
-             <button id="login-btn" class="btn btn-warning w-100 mb-2">
-                 Continuer avec l'email</button>
+             @if (session('error'))
+                 <div class="alert alert-danger">
+                     {{ session('error') }}
+                 </div>
+             @endif
+             <input type="email" id="login-email" name="email" class="form-control mb-3" placeholder="Adresse email"
+                 required />
+             <input type="password" id="login-password" name="password" class="form-control mb-3"
+                 placeholder="Mot de passe" required />
+             <button type="submit" class="btn btn-warning w-100 mb-2">
+                 Se connecter</button>
          </form>
          <!-- Formulaire Inscription -->
-         <form id="signupForm" class="d-none">
+         <form id="signupForm" action="{{ route('popup-register') }}" method="POST" class="d-none">
              <h4 class="mb-3 text-center">Inscription</h4>
              @csrf
-             <input type="text" id="name" name="name" class="form-control mb-3" placeholder="Nom complet" required />
-             <input type="email" id="email" name="email" class="form-control mb-3" placeholder="Adresse email" required />
-             <input type="password" id="password" name="password" class="form-control mb-3" placeholder="Mot de passe" required />
-             <input type="password" name="password_confirmation" class="form-control mb-3" placeholder="Confirmer le mot de passe" required />
-             <button id="register-btn" class="btn btn-success w-100 mb-2">Créer un compte</button>
+             @if ($errors->any())
+                 <div class="alert alert-danger">
+                     @foreach ($errors->all() as $error)
+                         <div>{{ $error }}</div>
+                     @endforeach
+                 </div>
+             @endif
+             <input type="text" id="name" name="name" class="form-control mb-3" placeholder="Nom complet"
+                 required value="{{ old('name') }}" />
+             <input type="email" id="email" name="email" class="form-control mb-3" placeholder="Adresse email"
+                 required value="{{ old('email') }}" />
+             <input type="password" id="password" name="password" class="form-control mb-3" placeholder="Mot de passe"
+                 required />
+             <input type="password" name="password_confirmation" class="form-control mb-3"
+                 placeholder="Confirmer le mot de passe" required />
+
+             <select name="role" class="form-select" required>
+                 <option>Sélectionner un type de compte</option>
+                 <option value="client">Client</option>
+                 <option value="marchand">Marchand</option>
+             </select>
+             <button type="submit" class="btn btn-success w-100 mb-2">Créer un compte</button>
          </form>
 
          <!-- Boutons alternatifs -->
-         <button class="btn btn-light w-100 mb-2 d-flex align-items-center justify-content-center gap-2 border">
+         <button type="submit"
+             class="btn btn-light w-100 mb-2 d-flex align-items-center justify-content-center gap-2 border">
              <img src="https://img.icons8.com/color/16/google-logo.png" />
              Continuer avec Google
          </button>
-         <button class="btn btn-light w-100 mb-3 d-flex align-items-center justify-content-center gap-2 border">
+         <button type="submit"
+             class="btn btn-light w-100 mb-3 d-flex align-items-center justify-content-center gap-2 border">
              <img src="https://img.icons8.com/ios-filled/16/mac-os.png" />
              Continuer avec Apple
          </button>

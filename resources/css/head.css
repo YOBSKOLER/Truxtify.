@@ -5,10 +5,11 @@ header {
     padding: 10px 20px;
     background-color: #100340;
     color: white;
+    position: sticky !important;
+    top: 0;
+    z-index: 1030;
 }
-a {
-    text-decoration: none;
-}
+
 .search-bar {
     max-width: 150px;
     border-radius: 10px !important;
@@ -17,13 +18,9 @@ a {
     display: flex;
 }
 .logo span {
-    .logo {
-        display: flex;
-        align-items: center;
-    }
     color: #e9ecec !important;
     font-size: 24px;
-    font-weight: none;
+    font-weight: 600;
     text-decoration: none;
 }
 .navbar ul {
@@ -89,7 +86,7 @@ a {
     top: 100%;
     left: 300px;
     right: 700px;
-    z-index: 1050;
+    z-index: 1040;
     max-height: 400px;
     overflow-y: auto;
     background: transparent;
@@ -105,10 +102,17 @@ header {
     color: white;
     gap: 12px;
     flex-wrap: nowrap;
+    position: sticky !important;
+    top: 0;
+    z-index: 1030;
 }
 
 a {
     text-decoration: none;
+}
+
+.dropdown-menu {
+    z-index: 1050 !important;
 }
 
 .logo {
